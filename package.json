@@ -1,0 +1,18 @@
+{
+  "name": "mastra-ephemeral-agent-leak-repro",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "repro": "node --expose-gc repro.mjs",
+    "control": "MODE=shared node --expose-gc repro.mjs",
+    "late-cleanup": "MODE=late-cleanup node --expose-gc repro.mjs"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "4.0.2",
+    "@mastra/core": "1.50.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
